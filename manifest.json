@@ -2,7 +2,7 @@
   "name": "LC Study Portal - Leaving Cert Apps",
   "short_name": "LC Portal",
   "description": "Your gateway to Leaving Cert study apps for all subjects",
-  "start_url": "/LC_PORTAL/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0f0e17",
   "theme_color": "#1e1b4b",
@@ -21,22 +21,5 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["education", "productivity"],
-  "shortcuts": [
-    {
-      "name": "Chemistry",
-      "url": "https://sean4e.github.io/LC_CHEM/",
-      "description": "Open ChemMaster LC"
-    },
-    {
-      "name": "Biology",
-      "url": "https://sean4e.github.io/LC_BIOLOGY/",
-      "description": "Open BioMaster LC"
-    },
-    {
-      "name": "Maths",
-      "url": "https://sean4e.github.io/LC_MATHS/",
-      "description": "Open MathMaster LC"
-    }
-  ]
+  "categories": ["education", "productivity"]
 }

@@ -1,9 +1,16 @@
-const CACHE_NAME = 'lc-portal-v1';
+const CACHE_NAME = 'lc-portal-v2';
 const urlsToCache = [
   './',
   './index.html',
   './icon.svg',
   './icon-192.svg',
+  './icon-chem.svg',
+  './icon-biology.svg',
+  './icon-maths.svg',
+  './icon-english.svg',
+  './icon-irish.svg',
+  './icon-spanish.svg',
+  './icon-pe.svg',
   './manifest.json'
 ];
 
