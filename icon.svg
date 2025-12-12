@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1b4b"/>
+      <stop offset="100%" style="stop-color:#312e81"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7f5af0"/>
+      <stop offset="100%" style="stop-color:#ff6b9d"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#2cb67d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bgGrad)"/>
+
+  <!-- Grid of mini app icons representing the portal -->
+  <!-- Top row -->
+  <rect x="90" y="100" width="90" height="90" rx="18" fill="#06b6d4" opacity="0.9"/>
+  <rect x="210" y="100" width="90" height="90" rx="18" fill="#10b981" opacity="0.9"/>
+  <rect x="330" y="100" width="90" height="90" rx="18" fill="#3b82f6" opacity="0.9"/>
+
+  <!-- Bottom row -->
+  <rect x="90" y="220" width="90" height="90" rx="18" fill="#8b5cf6" opacity="0.9"/>
+  <rect x="210" y="220" width="90" height="90" rx="18" fill="#22c55e" opacity="0.9"/>
+  <rect x="330" y="220" width="90" height="90" rx="18" fill="#ef4444" opacity="0.9"/>
+
+  <!-- Center connecting element - portal symbol -->
+  <circle cx="256" cy="190" r="30" fill="url(#accentGrad)" opacity="0.3"/>
+
+  <!-- Mini icons inside boxes -->
+  <!-- Chemistry - flask -->
+  <path d="M125,130 L145,130 L145,145 L155,175 L115,175 L125,145 Z" fill="white" opacity="0.9"/>
+
+  <!-- Biology - leaf -->
+  <path d="M255,125 Q275,145 255,175 Q235,145 255,125" fill="white" opacity="0.9"/>
+
+  <!-- Maths - pi symbol -->
+  <text x="375" y="165" font-family="Arial" font-size="50" font-weight="bold" fill="white" text-anchor="middle" opacity="0.9">π</text>
+
+  <!-- English - book -->
+  <rect x="120" y="245" width="40" height="50" rx="3" fill="white" opacity="0.9"/>
+  <line x1="140" y1="245" x2="140" y2="295" stroke="#8b5cf6" stroke-width="2"/>
+
+  <!-- Irish - harp simplified -->
+  <path d="M255,250 Q245,265 255,290 Q265,265 255,250 M245,260 L265,260 M245,275 L265,275" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Spanish - sun -->
+  <circle cx="375" cy="265" r="15" fill="white" opacity="0.9"/>
+  <g stroke="white" stroke-width="3" opacity="0.9">
+    <line x1="375" y1="240" x2="375" y2="248"/>
+    <line x1="375" y1="282" x2="375" y2="290"/>
+    <line x1="350" y1="265" x2="358" y2="265"/>
+    <line x1="392" y1="265" x2="400" y2="265"/>
+  </g>
+
+  <!-- LC Badge at bottom -->
+  <rect x="176" y="340" width="160" height="70" rx="20" fill="url(#accentGrad)"/>
+  <text x="256" y="390" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="white" text-anchor="middle">LC</text>
+
+  <!-- Portal text -->
+  <text x="256" y="460" font-family="Arial, sans-serif" font-size="36" font-weight="600" fill="white" text-anchor="middle" opacity="0.9">PORTAL</text>
+</svg>

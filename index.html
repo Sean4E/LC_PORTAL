@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LC Study Portal - Your gateway to Leaving Cert study apps for all subjects">
+    <meta name="theme-color" content="#1e1b4b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="LC Portal">
+
+    <title>LC Study Portal - Leaving Cert Apps</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <style>
+        :root {
+            --bg-primary: #0f0e17;
+            --bg-secondary: #1a1830;
+            --bg-tertiary: #252347;
+            --text-primary: #fffffe;
+            --text-secondary: #a7a9be;
+            --accent-purple: #7f5af0;
+            --accent-pink: #ff6b9d;
+            --accent-cyan: #2cb67d;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(127, 90, 240, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(44, 182, 125, 0.08) 0%, transparent 60%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, 2%) rotate(1deg); }
+            66% { transform: translate(-1%, 1%) rotate(-1deg); }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 0 20px rgba(127, 90, 240, 0.5));
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(127, 90, 240, 0.5)); }
+            50% { filter: drop-shadow(0 0 30px rgba(127, 90, 240, 0.8)); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Main content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 3rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* App Card */
+        .app-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-accent);
+            opacity: 0.8;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--card-accent);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 40px color-mix(in srgb, var(--card-accent) 20%, transparent);
+        }
+
+        .app-card:hover .app-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .app-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .app-info {
+            flex: 1;
+        }
+
+        .app-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .app-subject {
+            font-size: 0.85rem;
+            color: var(--card-accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .app-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .app-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .feature-tag {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .launch-indicator {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: var(--card-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .launch-indicator svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .app-card:hover .launch-indicator {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-purple);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header {
+                padding: 2rem 1rem 1.5rem;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .tagline {
+                font-size: 0.95rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .app-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .app-card {
+                padding: 1.25rem;
+            }
+        }
+
+        /* Install prompt */
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 10px 30px rgba(127, 90, 240, 0.4);
+            z-index: 1000;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .install-prompt:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        .install-prompt.show {
+            display: flex;
+        }
+
+        .install-prompt svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .install-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header>
+        <div class="logo-container">
+            <img src="icon.svg" alt="LC Portal" class="logo">
+        </div>
+        <h1>LC Study Portal</h1>
+        <p class="tagline">Your gateway to mastering the Leaving Cert. Choose a subject and start learning!</p>
+    </header>
+
+    <main>
+        <h2 class="section-title">Study Apps</h2>
+
+        <div class="app-grid">
+            <!-- Chemistry -->
+            <a href="https://sean4e.github.io/LC_CHEM/" class="app-card" style="--card-accent: #06b6d4;">
+                <div class="app-header">
+                    <img src="https://sean4e.github.io/LC_CHEM/icon-192.svg" alt="Chemistry" class="app-icon">
+                    <div class="app-info">
+                        <div class="app-name">ChemMaster LC</div>
+                        <div class="app-subject">Chemistry</div>
+                    </div>
+                </div>
+                <p class="app-description">Master organic chemistry, atomic structure, chemical bonding, and exam techniques with interactive lessons.</p>
+                <div class="app-features">
+                    <span class="feature-tag">Organic Chem</span>
+                    <span class="feature-tag">Experiments</span>
+                    <span class="feature-tag">Quizzes</span>
+                </div>
+                <div class="launch-indicator">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- Biology -->
+            <a href="https://sean4e.github.io/LC_BIOLOGY/" class="app-card" style="--card-accent: #10b981;">
+                <div class="app-header">
+                    <img src="https://sean4e.github.io/LC_BIOLOGY/icon-192.svg" alt="Biology" class="app-icon">
+                    <div class="app-info">
+                        <div class="app-name">BioMaster LC</div>
+                        <div class="app-subject">Biology</div>
+                    </div>
+                </div>
+                <p class="app-description">Explore cell biology, genetics, ecology and human biology with detailed diagrams and study notes.</p>
+                <div class="app-features">
+                    <span class="feature-tag">Cell Biology</span>
+                    <span class="feature-tag">Genetics</span>
+                    <span class="feature-tag">Ecology</span>
+                </div>
+                <div class="launch-indicator">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- Maths -->
+            <a href="https://sean4e.github.io/LC_MATHS/" class="app-card" style="--card-accent: #3b82f6;">
+                <div class="app-header">
+                    <img src="https://sean4e.github.io/LC_MATHS/icon-192.svg" alt="Maths" class="app-icon">
+                    <div class="app-info">
+                        <div class="app-name">MathMaster LC</div>
+                        <div class="app-subject">Mathematics</div>
+                    </div>
+                </div>
+                <p class="app-description">Conquer algebra, calculus, trigonometry and statistics with step-by-step worked examples.</p>
+                <div class="app-features">
+                    <span class="feature-tag">Calculus</span>
+                    <span class="feature-tag">Algebra</span>
+                    <span class="feature-tag">Statistics</span>
+                </div>
+                <div class="launch-indicator">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- English -->
+            <a href="https://sean4e.github.io/LC_ENGLISH/" class="app-card" style="--card-accent: #8b5cf6;">
+                <div class="app-header">
+                    <img src="https://sean4e.github.io/LC_ENGLISH/icon-192.svg" alt="English" class="app-icon">
+                    <div class="app-info">
+                        <div class="app-name">EnglishMaster LC</div>
+                        <div class="app-subject">English</div>
+                    </div>
+                </div>
+                <p class="app-description">Excel in comprehension, composition, poetry analysis and comparative study with expert guidance.</p>
+                <div class="app-features">
+                    <span class="feature-tag">Poetry</span>
+                    <span class="feature-tag">Comparative</span>
+                    <span class="feature-tag">Essays</span>
+                </div>
+                <div class="launch-indicator">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- Irish -->
+            <a href="https://sean4e.github.io/LC_IRISH/" class="app-card" style="--card-accent: #22c55e;">
+                <div class="app-header">
+                    <img src="https://sean4e.github.io/LC_IRISH/icon-192.svg" alt="Irish" class="app-icon">
+                    <div class="app-info">
+                        <div class="app-name">GaeilgeMaster LC</div>
+                        <div class="app-subject">Gaeilge</div>
+                    </div>
+                </div>
+                <p class="app-description">Improve your Irish with grammar guides, prose analysis, poetry study, and oral exam preparation.</p>
+                <div class="app-features">
+                    <span class="feature-tag">Gramadach</span>
+                    <span class="feature-tag">Prós</span>
+                    <span class="feature-tag">Filíocht</span>
+                </div>
+                <div class="launch-indicator">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- Spanish -->
+            <a href="https://sean4e.github.io/LC_SPANISH/" class="app-card" style="--card-accent: #ef4444;">
+                <div class="app-header">
+                    <img src="https://sean4e.github.io/LC_SPANISH/icon-192.svg" alt="Spanish" class="app-icon">
+                    <div class="app-info">
+                        <div class="app-name">EspañolMaster LC</div>
+                        <div class="app-subject">Spanish</div>
+                    </div>
+                </div>
+                <p class="app-description">Master Spanish grammar, vocabulary, reading comprehension and listening skills for your exams.</p>
+                <div class="app-features">
+                    <span class="feature-tag">Gramática</span>
+                    <span class="feature-tag">Vocabulario</span>
+                    <span class="feature-tag">Oral</span>
+                </div>
+                <div class="launch-indicator">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- PE -->
+            <a href="https://sean4e.github.io/LC_PE/" class="app-card" style="--card-accent: #667eea;">
+                <div class="app-header">
+                    <img src="https://sean4e.github.io/LC_PE/icon-192.svg" alt="PE" class="app-icon">
+                    <div class="app-info">
+                        <div class="app-name">PEMaster LC</div>
+                        <div class="app-subject">Physical Education</div>
+                    </div>
+                </div>
+                <p class="app-description">Study sports psychology, biomechanics, training principles and physical activity for your PE exam.</p>
+                <div class="app-features">
+                    <span class="feature-tag">Biomechanics</span>
+                    <span class="feature-tag">Training</span>
+                    <span class="feature-tag">Psychology</span>
+                </div>
+                <div class="launch-indicator">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built with care for LC students</p>
+    </footer>
+
+    <!-- Install Prompt -->
+    <div class="install-prompt" id="installPrompt">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        <span>Install LC Portal</span>
+        <button class="install-close" onclick="event.stopPropagation(); document.getElementById('installPrompt').classList.remove('show');">&times;</button>
+    </div>
+
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').classList.add('show');
+        });
+
+        document.getElementById('installPrompt').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response: ${outcome}`);
+                deferredPrompt = null;
+                document.getElementById('installPrompt').classList.remove('show');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            document.getElementById('installPrompt').classList.remove('show');
+            console.log('PWA installed');
+        });
+    </script>
+</body>
+</html>
